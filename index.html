@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#19102e">
+  <meta name="description" content="A little weather check for wherever you are headed.">
+  <title>Afterglow — weather, wherever</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <!-- THESIS: A pocket weather almanac makes the forecast feel useful and personal, not like a wall of dashboard widgets.
+  OWN-WORLD: Ink-purple canvas, lavender paper, citrus accents, rounded sans typography, and precise ruled forecast rows.
+  STORY: Search a place, choose the right match, then scan current conditions and the days ahead.
+  FIRST VIEWPORT: Brand and units above a prominent search; a generous weather stage pairs current conditions with a compact forecast.
+  FORM: Pocket almanac, grounded direction 3, staged as a single readable weather sheet; seed 5dd7685a. -->
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Afterglow home"><span class="brand-mark" aria-hidden="true">✳</span> afterglow<span class="brand-dot">.</span></a>
+      <div class="unit-switch" role="group" aria-label="Temperature unit">
+        <button type="button" class="unit active" data-unit="celsius" aria-pressed="true">°C</button>
+        <button type="button" class="unit" data-unit="fahrenheit" aria-pressed="false">°F</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="heading">
+        <div>
+          <p class="hello">A LITTLE LOOK OUTSIDE <span aria-hidden="true">✳</span></p>
+          <h1 id="heading">Weather, <em>wherever.</em></h1>
+          <p class="intro-copy">A little clarity for whatever the day brings.</p>
+        </div>
+        <div class="intro-note" aria-hidden="true"><span>YOUR FORECAST</span><strong>Here, there,<br>anywhere ↗</strong></div>
+      </section>
+
+      <section class="search-section" aria-label="Find a location">
+        <form id="search-form" class="search-form">
+          <label class="sr-only" for="search">Search for a city or town</label>
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="search" name="location" type="search" placeholder="Search a city or town" autocomplete="off" required maxlength="100">
+          <button type="submit">Find weather <span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="quick-search"><span>TRY SOMEWHERE</span><button type="button" data-place="London">London</button><button type="button" data-place="Tokyo">Tokyo</button><button type="button" data-place="New York">New York</button></div>
+      </section>
+
+      <section class="weather-sheet" aria-label="Weather forecast">
+        <div id="status" class="status empty" role="status" aria-live="polite">
+          <div class="empty-art" aria-hidden="true"><span>✳</span><i>☁</i></div>
+          <h2>Find your kind of sky.</h2>
+          <p>Search for a place to see what the weather has in store.</p>
+        </div>
+        <div id="results" class="results" hidden>
+          <div class="results-heading"><div><p class="section-label">WHICH PLACE?</p><h2>Pick a location</h2></div><p>Choose the one you had in mind.</p></div>
+          <div id="location-list" class="location-list"></div>
+        </div>
+        <div id="forecast" class="forecast" hidden>
+          <div class="current">
+            <div class="current-top"><div><p class="section-label">RIGHT NOW IN</p><h2 id="place-name"></h2><p id="place-detail" class="place-detail"></p></div><span class="live-badge"><span></span> CURRENT FORECAST</span></div>
+            <div class="current-main">
+              <div><p id="temperature" class="temperature"></p><p id="condition" class="condition"></p><p id="feels-like" class="feels-like"></p></div>
+              <div id="weather-art" class="weather-art" aria-hidden="true"></div>
+            </div>
+            <div class="current-bottom"><div><span>HUMIDITY</span><strong id="humidity"></strong></div><div><span>WIND</span><strong id="wind"></strong></div><div><span>LOCAL TIME</span><strong id="local-time"></strong></div></div>
+          </div>
+          <div class="outlook">
+            <div class="outlook-heading"><div><p class="section-label">A LITTLE FURTHER OUT</p><h2>The next few days<span>.</span></h2></div><span aria-hidden="true">✺</span></div>
+            <div id="daily-list" class="daily-list"></div>
+            <p class="outlook-note">Forecasts change. Check back before you head out.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><span>Made for looking up <span aria-hidden="true">✳</span></span><span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo ↗</a></span></footer>
+  </div>
+</body>
+</html>
