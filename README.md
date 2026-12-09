@@ -2,6 +2,8 @@
 
 A small, playful weather app for checking the sky somewhere else. Search for a city, choose the right match, and see current conditions plus a five-day forecast.
 
+[Open Afterglow](https://shinncor3.github.io/weather-app/)
+
 ## Run locally
 
 The app is static HTML, CSS, and JavaScript. No API key or build step is required.
@@ -17,6 +19,6 @@ Run the focused tests with `npm test` (Node.js 18 or newer).
 - `AbortController` prevents an older request from replacing a newer search or unit selection.
 - Data is inserted as text rather than HTML, so location names are not interpreted as markup.
 
-The weather service is provided by [Open-Meteo](https://open-meteo.com/). Forecasts depend on its availability and can change. Searches and forecast requests are sent directly from your browser to Open-Meteo; no account or API key is needed. The current conditions are model-based and are not necessarily a live observation.
+The weather service is provided by [Open-Meteo](https://open-meteo.com/). Forecasts depend on its availability and can change. Searches and forecast requests are sent directly from your browser to Open-Meteo; no account or API key is needed for non-commercial use. The current conditions are model-based and are not necessarily a live observation.
 
 Built with help from GitHub Copilot.
